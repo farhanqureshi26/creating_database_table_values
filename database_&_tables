@@ -1,0 +1,39 @@
+-- Create Database
+-- CREATE DATABASE FinanceDB;
+ USE FinanceDB;
+
+
+-- 1. Customers Table
+
+CREATE TABLE Customers (
+    customer_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    country VARCHAR(50),
+    dob DATE
+);
+
+INSERT INTO Customers VALUES
+(1, 'Amit Sharma', 'amit@example.com', 'India', '1990-05-14'),
+(2, 'Priya Mehta', 'priya@example.com', 'India', '1985-07-23'),
+(3, 'John Smith', 'john@example.com', 'USA', '1979-09-12'),
+(4, 'Linda Brown', 'linda@example.com', 'UK', '1992-03-05'),
+(5, 'Chen Wei', 'chen@example.com', 'China', '1988-12-30');
+
+-- 2. Accounts Table
+
+CREATE TABLE Accounts (
+    account_id INT PRIMARY KEY,
+    customer_id INT,
+    account_type VARCHAR(20),
+    balance DECIMAL(12,2),
+    opened_date DATE,
+    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+);
+
+INSERT INTO Accounts VALUES
+(101, 1, 'Savings', 150000.00, '2015-01-01'),
+(102, 2, 'Checking', 35000.50, '2018-03-15'),
+(103, 3, 'Savings', 220000.75, '2016-11-20'),
+(104, 4, 'Credit', -5000.00, '2020-07-01'),
+(105, 5, 'Checking', 78000.25, '2019-09-10');
